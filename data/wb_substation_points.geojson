@@ -1,0 +1,32 @@
+{
+"type": "FeatureCollection",
+"name": "points",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{"type":"Feature","properties":{"osm_id":"1333722419","barrier":"gate","other_tags":"\"bicycle\"=>\"no\",\"foot\"=>\"no\""},"geometry":{"type":"Point","coordinates":[87.3506626,23.5283915]}},
+{"type":"Feature","properties":{"osm_id":"1333724750","other_tags":"\"power\"=>\"tower\""},"geometry":{"type":"Point","coordinates":[87.3523274,23.527439]}},
+{"type":"Feature","properties":{"osm_id":"1333724857","barrier":"gate","other_tags":"\"bicycle\"=>\"no\",\"foot\"=>\"no\""},"geometry":{"type":"Point","coordinates":[87.3487992,23.5237949]}},
+{"type":"Feature","properties":{"osm_id":"1333725309","barrier":"gate","other_tags":"\"bicycle\"=>\"no\",\"foot\"=>\"no\""},"geometry":{"type":"Point","coordinates":[87.3522032,23.5275101]}},
+{"type":"Feature","properties":{"osm_id":"1731370476","name":"GANGA ACTION PLANT","other_tags":"\"operator\"=>\"WB GOVT\",\"power\"=>\"substation\",\"substation\"=>\"WATER_PURIFIER_PLANT\""},"geometry":{"type":"Point","coordinates":[88.4130002,22.9451558]}},
+{"type":"Feature","properties":{"osm_id":"2259019930","barrier":"gate"},"geometry":{"type":"Point","coordinates":[89.4520389,26.3448667]}},
+{"type":"Feature","properties":{"osm_id":"2464357960","name":"HIDCO Sub Station","other_tags":"\"power\"=>\"substation\""},"geometry":{"type":"Point","coordinates":[88.450364400000012,22.5803249]}},
+{"type":"Feature","properties":{"osm_id":"2877126534","barrier":"gate"},"geometry":{"type":"Point","coordinates":[88.389386800000011,23.422969]}},
+{"type":"Feature","properties":{"osm_id":"2877278458","barrier":"gate"},"geometry":{"type":"Point","coordinates":[88.391082700000013,23.4268362]}},
+{"type":"Feature","properties":{"osm_id":"9359289124","barrier":"gate","other_tags":"\"bicycle\"=>\"yes\",\"foot\"=>\"yes\",\"mofa\"=>\"yes\",\"moped\"=>\"yes\",\"motor_vehicle\"=>\"private\",\"motorcar\"=>\"yes\",\"motorcycle\"=>\"yes\""},"geometry":{"type":"Point","coordinates":[86.8691686,23.8208209]}},
+{"type":"Feature","properties":{"osm_id":"9789204830","barrier":"gate"},"geometry":{"type":"Point","coordinates":[87.7896073,24.1914097]}},
+{"type":"Feature","properties":{"osm_id":"9995858868","barrier":"gate","other_tags":"\"access\"=>\"private\""},"geometry":{"type":"Point","coordinates":[88.3787875,26.6664019]}},
+{"type":"Feature","properties":{"osm_id":"10121824174","barrier":"gate"},"geometry":{"type":"Point","coordinates":[87.287735500000011,23.5095362]}},
+{"type":"Feature","properties":{"osm_id":"10121824179","barrier":"gate"},"geometry":{"type":"Point","coordinates":[87.2874673,23.5096825]}},
+{"type":"Feature","properties":{"osm_id":"10121867168","barrier":"gate"},"geometry":{"type":"Point","coordinates":[87.3093311,23.5207615]}},
+{"type":"Feature","properties":{"osm_id":"10788346513","barrier":"gate"},"geometry":{"type":"Point","coordinates":[88.4888265,22.5620849]}},
+{"type":"Feature","properties":{"osm_id":"10820089968","barrier":"gate"},"geometry":{"type":"Point","coordinates":[88.4955243,22.5669699]}},
+{"type":"Feature","properties":{"osm_id":"12076383111","barrier":"gate"},"geometry":{"type":"Point","coordinates":[88.1074813,26.1973713]}},
+{"type":"Feature","properties":{"osm_id":"12473253752","barrier":"gate"},"geometry":{"type":"Point","coordinates":[87.8465785,22.7112545]}},
+{"type":"Feature","properties":{"osm_id":"12876874121","barrier":"gate"},"geometry":{"type":"Point","coordinates":[88.4509034,26.6240825]}},
+{"type":"Feature","properties":{"osm_id":"13087159905","barrier":"gate"},"geometry":{"type":"Point","coordinates":[88.4229993,26.6682459]}},
+{"type":"Feature","properties":{"osm_id":"13239145961","barrier":"gate"},"geometry":{"type":"Point","coordinates":[88.267341300000012,22.9271685]}},
+{"type":"Feature","properties":{"osm_id":"13474458380","barrier":"gate"},"geometry":{"type":"Point","coordinates":[88.3812729,26.7678808]}},
+{"type":"Feature","properties":{"osm_id":"13611046362","name":"Kasba 220 KV Sub Station","other_tags":"\"alt_name\"=>\"Kasba 220 KV Sub Station\",\"building\"=>\"yes\",\"power\"=>\"substation\",\"substation\"=>\"minor_distribution\",\"voltage\"=>\"220\""},"geometry":{"type":"Point","coordinates":[88.3932942,22.529975]}},
+{"type":"Feature","properties":{"osm_id":"14101271987","barrier":"gate"},"geometry":{"type":"Point","coordinates":[88.31659,26.6710905]}}
+]
+}

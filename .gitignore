@@ -8,3 +8,8 @@ __pycache__/
 .env
 *.log
 *.qgz~
+# Large raw OpenStreetMap files
+data/*.osm.pbf
+
+# Temporary files
+data/'))

@@ -1,0 +1,5 @@
+**
+!backend/pom.xml
+!backend/src
+!data/*.csv
+!data/*.geojson

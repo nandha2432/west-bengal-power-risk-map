@@ -1,0 +1,7 @@
+Screening Score – Uncalibrated
+E=(20-median elevation)/20, limited to 0-1; W=water%/50, capped at 1
+C=(storms/70 + storms_34kt/18)/2
+Primary 25/25/50 (E/W/C); sensitivity 35/35/30
+34+ kt storms are also in the total count, and are minimums.
+Under 80% raster coverage: not scored.
+Ranks are for mapped line segments, not whole circuits.

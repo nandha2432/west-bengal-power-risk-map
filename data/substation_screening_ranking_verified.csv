@@ -1,0 +1,12 @@
+﻿osm_id,name,geometry_type,elevation_m,water_pct,storms,storms_34kt,elev_component,water_component,cyclone_component,primary_score,sensitivity_score,voltage_kv,voltage_importance,importance_assumed,verification_flag,label,primary_rank,primary_category,sensitivity_rank,sensitivity_category,verification_status,name_source
+1163447782,Unnamed (OSM 1163447782),polygon,0.7718530836877763,0.8122743682310468,40,11,0.961,0.016,0.976,73.3,63.5,,0.6,yes,,Screening Score – Uncalibrated,1,High,1,High,Unverified,none
+13611046362,Kasba 220 KV Sub Station,point,6.0,11.76470588235294,41,11,0.7,0.235,0.988,72.8,62.4,0.22,0.4,no,,Screening Score – Uncalibrated,2,High,2,High,"OSM tag only, not image-checked",OSM
+2464357960,HIDCO Sub Station,point,3.0,3.2490974729241873,41,11,0.85,0.065,0.988,72.3,61.7,,0.6,yes,,Screening Score – Uncalibrated,3,High,3,High,"OSM tag only, not image-checked",OSM
+516773871,New Town AA-3B 33/11 KV Substation,polygon,1.5,0.0,40,11,0.925,0.0,0.976,71.9,61.7,,0.6,yes,,Screening Score – Uncalibrated,4,High,3,High,Confirmed (map label),Google Maps label
+192062115,M-II 33/11 KV Sub Station,polygon,6.125,1.444043321299639,42,11,0.694,0.029,1.0,68.1,55.3,,0.6,yes,,Screening Score – Uncalibrated,5,High,6,High,Confirmed (map label),Google Maps label
+192072918,M-I 33/11 KV Sub-Station,polygon,8.666666666666666,0.0,42,11,0.567,0.0,1.0,64.2,49.8,33.0,0.4,no,,Screening Score – Uncalibrated,6,High,7,Medium,"OSM tag only, not image-checked",OSM
+149281597,Ashokenagar Substatiion,polygon,11.705882352941176,1.6216216216216217,36,10,0.415,0.032,0.883,55.3,42.1,,0.6,yes,,Screening Score – Uncalibrated,7,High,8,Medium,"OSM tag only, not image-checked",OSM
+206311662,Unnamed (OSM 206311662),polygon,15.0,49.55035971223021,19,5,0.25,0.991,0.453,53.7,57.0,,0.6,yes,,Screening Score – Uncalibrated,8,High,5,High,Unverified,none
+354559167,Electrical Substation I,polygon,16.279646868293206,0.7246376811594203,31,9,0.186,0.014,0.778,43.9,30.4,,0.6,yes,,Screening Score – Uncalibrated,9,Medium,9,Medium,"OSM tag only, not image-checked",OSM
+119261447,Ramkanali DVC,polygon,161.8695652173913,3.6837376460017968,24,2,0,0.074,0.377,20.7,13.9,132.0,0.6,no,,Screening Score – Uncalibrated,10,Low,10,Low,"OSM tag only, not image-checked",OSM
+1304017231,Islampur 132/33 KV Sub-Station,polygon,59.58620689655172,0.08833922261484099,2,1,0,0.002,0.069,3.5,2.1,132.0,0.6,no,,Screening Score – Uncalibrated,11,Low,11,Low,"OSM tag only, not image-checked",OSM

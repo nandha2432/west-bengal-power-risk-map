@@ -13,3 +13,43 @@ data/*.osm.pbf
 
 # Temporary files
 data/'))
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/dist/
+
+# Java build output
+backend/target/
+
+# IDE files
+.idea/
+*.iml
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+Thumbs.db
+.DS_Store
+
+# Large/intermediate GIS datasets
+data/*.tif
+data/*.tiff
+data/*.gz
+data/*.tar
+data/*.gpkg
+data/*.shp
+data/*.shx
+data/*.dbf
+data/*.prj
+data/*.aux.xml
+
+
+# Local Spring Boot configuration
+backend/src/main/resources/application.properties
+
+# Temporary API response exports
+api-*.json
+

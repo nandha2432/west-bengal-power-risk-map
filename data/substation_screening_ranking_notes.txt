@@ -1,0 +1,7 @@
+Screening Score – Uncalibrated
+E=(20-elevation)/20, limited to 0-1; W=water%/50, capped at 1
+C=(storms/42 + storms_34kt/11)/2
+Primary 25/25/50 (E/W/C); sensitivity 35/35/30
+34+ kt storms are also in the total count (intentional extra weight).
+34+ kt counts are minimums because of missing wind values.
+Water occurrence is not flood probability.

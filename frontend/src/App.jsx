@@ -24,6 +24,8 @@ export default function App() {
   const [light, setLight] = useState(true);
   const [dim3, setDim3] = useState(false);
   const [sheet, setSheet] = useState(true);
+  const mapOpened = useRef(false);
+  if (view !== 'home') mapOpened.current = true;
   const [toast, setToast] = useState('');
   const [cursor, setCursor] = useState(0);
   const input = useRef(null);
@@ -105,7 +107,7 @@ export default function App() {
       </header>
 
       <main>
-        <MapView assets={visible} selected={selected} preview={preview} light={light} intro={intro} focus={focus} fit={fit} onSelect={setSelected} />
+        {mapOpened.current && <MapView assets={visible} selected={selected} preview={preview} light={light} intro={intro} focus={focus} fit={fit} onSelect={setSelected} />}
 
         <button className="base" onClick={() => setLight(!light)}>{light ? 'Dark map' : 'Light map'}</button>
         {toast && <div className="toast" role="status">{toast}</div>}

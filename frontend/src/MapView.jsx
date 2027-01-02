@@ -116,9 +116,10 @@ export default function MapView({ assets, selected, preview, light, intro, focus
     const cv = document.createElement('canvas');
     cv.className = 'drop';
     el.current.appendChild(cv);
-    let frame, begin;
+    let frame, begin, failsafe;
     const border = m.getPane('border');
     const done = () => {
+      clearTimeout(failsafe);
       cv.remove();
       border.style.display = '';
       panes.forEach((p) => { p.style.opacity = 1; });
@@ -170,7 +171,19 @@ export default function MapView({ assets, selected, preview, light, intro, focus
     controls.forEach((c) => c.disable());
     border.style.display = 'none'; // stretched SVG looks huge mid-zoom
     m.stop();
-    m.setView([20, 20], 2, { animate: false });
+    m.invalidateSize({ animate: false });
+    const phone = innerWidth <= 760;
+    // a gentler starting zoom on phones: very large scaling can blank the map there
+    m.setView(phone ? [22, 82] : [20, 20], phone ? 4 : 2, { animate: false });
+    // if the animation ever stalls, show the finished map anyway
+    failsafe = setTimeout(() => {
+      cancelAnimationFrame(frame);
+      m.off('moveend', rain);
+      m.stop();
+      m.invalidateSize({ animate: false });
+      m.fitBounds(layers.current.data.getBounds(), { ...pad([30, 30], 0.38), animate: false });
+      done();
+    }, 10000);
     const timer = setTimeout(() => {
       m.once('moveend', rain);
       m.flyToBounds(layers.current.data.getBounds(), { paddingTopLeft: [innerWidth > 760 ? 360 : 20, innerWidth > 760 ? 30 : 100], paddingBottomRight: [20, innerWidth > 760 ? 30 : innerHeight * 0.38], duration: 3.8 });

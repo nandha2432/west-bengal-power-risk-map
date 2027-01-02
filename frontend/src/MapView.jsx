@@ -4,6 +4,9 @@ import { CATEGORIES, COLORS, show } from './api.js';
 import rings from './wbBoundary.json';
 
 const point = (a, latlng, opts) => L.circleMarker(latlng, opts);
+// on phones, keep the map content above the bottom sheet
+const pad = (desktop, share) => (innerWidth > 760 ? { padding: desktop }
+  : { paddingTopLeft: [20, 100], paddingBottomRight: [20, innerHeight * share] });
 
 export default function MapView({ assets, selected, preview, light, intro, focus, fit, onSelect }) {
   const el = useRef(null);
@@ -41,7 +44,9 @@ export default function MapView({ assets, selected, preview, light, intro, focus
     readout.addTo(m);
     layers.current = { renderer, glow, data: L.featureGroup().addTo(m), mark: L.featureGroup().addTo(m) };
     map.current = m;
-    return () => { m.remove(); fitted.current = false; };
+    const watch = new ResizeObserver(() => m.invalidateSize({ animate: false }));
+    watch.observe(el.current);
+    return () => { watch.disconnect(); m.remove(); fitted.current = false; };
   }, []);
 
   useEffect(() => {
@@ -91,12 +96,12 @@ export default function MapView({ assets, selected, preview, light, intro, focus
 
   useEffect(() => {
     const { mark } = layers.current;
-    if (focus && mark.getLayers().length) map.current.flyToBounds(mark.getBounds(), { maxZoom: 14, padding: [80, 80], duration: 0.8 });
+    if (focus && mark.getLayers().length) map.current.flyToBounds(mark.getBounds(), { maxZoom: 14, ...pad([80, 80], 0.5), duration: 0.8 });
   }, [focus]);
 
   useEffect(() => {
     const { data } = layers.current;
-    if (fit && data.getLayers().length) map.current.flyToBounds(data.getBounds(), { padding: [30, 30] });
+    if (fit && data.getLayers().length) map.current.flyToBounds(data.getBounds(), pad([30, 30], 0.38));
   }, [fit]);
 
   // toggled by hand so React does not wipe the classes Leaflet adds
@@ -168,7 +173,7 @@ export default function MapView({ assets, selected, preview, light, intro, focus
     m.setView([20, 20], 2, { animate: false });
     const timer = setTimeout(() => {
       m.once('moveend', rain);
-      m.flyToBounds(layers.current.data.getBounds(), { paddingTopLeft: [innerWidth > 760 ? 360 : 20, 30], paddingBottomRight: [20, 30], duration: 3.8 });
+      m.flyToBounds(layers.current.data.getBounds(), { paddingTopLeft: [innerWidth > 760 ? 360 : 20, innerWidth > 760 ? 30 : 100], paddingBottomRight: [20, innerWidth > 760 ? 30 : innerHeight * 0.38], duration: 3.8 });
     }, 700);
     return () => { clearTimeout(timer); cancelAnimationFrame(frame); m.off('moveend', rain); m.stop(); done(); };
   }, [intro]);

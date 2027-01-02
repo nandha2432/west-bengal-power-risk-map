@@ -23,6 +23,7 @@ export default function App() {
   const [preview, setPreview] = useState(null);
   const [light, setLight] = useState(true);
   const [dim3, setDim3] = useState(false);
+  const [sheet, setSheet] = useState(true);
   const [toast, setToast] = useState('');
   const [cursor, setCursor] = useState(0);
   const input = useRef(null);
@@ -112,7 +113,8 @@ export default function App() {
         {view === 'explorer' && dim3 && data && <div className="scene3d"><Scene3D explore three data={shown} progress={0} chapter={0} selected={selected} onPick={setSelected} /></div>}
         {view === 'explorer' && <div className="dims">{[false, true].map((v) => <button key={String(v)} className={dim3 === v ? 'on' : ''} aria-pressed={dim3 === v} onClick={() => setDim3(v)}>{v ? '3D' : '2D'}</button>)}</div>}
         {view === 'explorer' && <ul className="legend" aria-label="Map legend">{CATEGORIES.map((c) => <li key={c}><i style={{ background: COLORS[c] }} />{c}</li>)}</ul>}
-        <section className={`panel ${view}`} key={view}>
+        {view === 'explorer' && !selected && <button className={sheet ? 'sheet-toggle' : 'sheet-toggle closed'} onClick={() => setSheet(!sheet)}>{sheet ? 'Hide filters' : 'Show filters'}</button>}
+        <section className={`panel ${view}${sheet ? '' : ' closed'}`} key={view}>
           {error && <div className="alert" role="alert">Could not load the data. {error}. Check that the backend is running.<button onClick={load}>Try again</button></div>}
           {!data && !error && <div className="loading" role="status"><i /><i /><i />Loading assets</div>}
 

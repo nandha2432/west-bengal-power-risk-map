@@ -5,4 +5,5 @@ import 'leaflet/dist/leaflet.css';
 import './styles.css';
 import './landing.css';
 import './theme.css';
+import './mobile.css';
 createRoot(document.getElementById('root')).render(<App />);

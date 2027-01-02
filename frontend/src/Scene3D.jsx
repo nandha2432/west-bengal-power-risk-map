@@ -52,7 +52,8 @@ export default function Scene3D({ data, progress, chapter, three, explore, selec
       if (explore) {
         yaw = view.yaw; pitch = 0.8;
         scale = Math.min((h * 0.9) / 6, (wide ? (w - 340) * 0.8 : w * 0.9) / 4) * view.zoom;
-        cx = wide ? w / 2 + 170 : w / 2; cy = h * (wide ? 0.54 : 0.35);
+        cx = wide ? w / 2 + 170 : w / 2; cy = h * (wide ? 0.54 : 0.37);
+        if (!wide) scale = Math.min((h * 0.56) / 6, (w * 0.9) / 4) * view.zoom;
       }
 
       ctx.clearRect(0, 0, w, h);
@@ -119,10 +120,24 @@ export default function Scene3D({ data, progress, chapter, three, explore, selec
       if (best) live.current.onPick(best);
     };
     if (explore) {
-      cv.onpointerdown = (e) => { down = { x: e.clientX, y: e.clientY, last: e.clientX }; cv.setPointerCapture(e.pointerId); };
-      cv.onpointermove = (e) => { if (down) { view.yaw += (e.clientX - down.last) * 0.005; down.last = e.clientX; } };
-      cv.onpointerup = (e) => {
-        if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) { const r = cv.getBoundingClientRect(); pick(e.clientX - r.left, e.clientY - r.top); }
+      const touches = new Map();
+      const spread = () => { const [a, b] = [...touches.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+      const zoomBy = (k) => { view.zoom = Math.max(0.6, Math.min(4, view.zoom * k)); };
+      cv.onpointerdown = (e) => {
+        touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        down = touches.size === 1 ? { x: e.clientX, y: e.clientY, last: e.clientX } : null;
+        cv.setPointerCapture(e.pointerId);
+      };
+      cv.onpointermove = (e) => {
+        if (!touches.has(e.pointerId)) return;
+        const before = touches.size === 2 ? spread() : 0;
+        touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (before) zoomBy(spread() / before);
+        else if (down) { view.yaw += (e.clientX - down.last) * 0.005; down.last = e.clientX; }
+      };
+      cv.onpointerup = cv.onpointercancel = (e) => {
+        touches.delete(e.pointerId);
+        if (e.type === 'pointerup' && down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 8) { const r = cv.getBoundingClientRect(); pick(e.clientX - r.left, e.clientY - r.top); }
         down = null;
       };
       cv.onwheel = (e) => { view.zoom = Math.max(0.6, Math.min(4, view.zoom * (e.deltaY > 0 ? 0.9 : 1.1))); };
@@ -132,9 +147,12 @@ export default function Scene3D({ data, progress, chapter, three, explore, selec
       const d = Math.min(devicePixelRatio, 2);
       w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
     };
-    resize(); addEventListener('resize', resize);
+    // phones can change the layout after the first paint without a window resize event
+    const watch = new ResizeObserver(resize);
+    watch.observe(cv);
+    resize();
     frame = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(frame); removeEventListener('resize', resize); };
+    return () => { cancelAnimationFrame(frame); watch.disconnect(); };
   }, []);
 
   return <canvas ref={ref} role="img" aria-label="3D map of West Bengal with grid assets coloured by risk" />;
